@@ -1,5 +1,4 @@
-# Welcome to the ArgoCD Configuration wiki!
+# Welcome to the ArgoCD Configuration and operation wiki!
 
-This is where I will document all my configuration and maintenance experiences.
 
 
