@@ -4,7 +4,7 @@ Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https
 
 ## Notes 
 
-These are some of the things that are not mentioned in the documentation
+These are some of the additional comments.
 
 ### Access The Argo CD API Server
 #### Ingress > Using Haproxy ingress controller > SSL-Passthrough
@@ -17,7 +17,7 @@ These are some of the things that are not mentioned in the documentation
     ingress.kubernetes.io/ssl-redirect: "ON"
 ```
 
-
+##### My Ingress config using HaProxy ingress controller 
 ```yaml
 apiVersion: extensions/v1beta1
 kind: Ingress
@@ -38,12 +38,13 @@ spec:
           servicePort: http
   tls:
   - hosts:
-    - argocd.ktie.ccit.ops.charter.com
+    - argocd.example.com
     secretName: argocd-secret
 status:
   loadBalancer:
     ingress:
     - {}
+
 ```
 
 
