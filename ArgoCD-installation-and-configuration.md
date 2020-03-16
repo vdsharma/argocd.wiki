@@ -7,17 +7,85 @@ Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https
 These are some of the additional comments.
 
 ### Access The Argo CD API Server
-#### Ingress > Using Haproxy ingress controller > SSL-Passthrough
+#### Ingress > Using Haproxy ingress controller 
 
-##### Haproxy annotations for ssl passthrough
+Currently using a two ingress objects one for UI (HTTP) and another for CLI access (GRPC)
+
+For this to work the API server should then be run with TLS disabled. Edit the argocd-server deployment to add the **--insecure** flag to the argocd-server command:
 
 ```yaml
-    ingress.kubernetes.io/ingress.class: haproxy
-    ingress.kubernetes.io/ssl-passthrough: enabled
-    ingress.kubernetes.io/ssl-redirect: "ON"
+spec:
+  template:
+    spec:
+      name: argocd-server
+      containers:
+      - command:
+        - /argocd-server
+        - --staticassets
+        - /shared/app
+        - --repo-server
+        - argocd-repo-server:8081
+        - --insecure
 ```
 
-##### My Ingress config using HaProxy ingress controller 
+Note: Can't login to the GRPC endpoint using the CLI yet - I Think GRPC is blocked for that host and needs to open up. Need further investigation on that. For the time being I am going to use port forwarding for CLI.
+
+##### HTTP ingress
+```yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: argo-http
+  namespace: argocd
+spec:
+  rules:
+  - host: argocd.example.com
+    http:
+      paths:
+      - backend:
+          serviceName: argocd-server
+          servicePort: http
+  tls:
+  - hosts:
+    - argocd.example.com
+    secretName: argocd-secret
+status:
+  loadBalancer:
+    ingress:
+    - {}
+```
+
+
+##### GRPC Ingress
+```yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: argo-grpc
+  namespace: argocd
+spec:
+  rules:
+  - host: argocdgrpc.example.com
+    http:
+      paths:
+      - backend:
+          serviceName: argocd-server
+          servicePort: https
+  tls:
+  - hosts:
+    - argocdgrpc.example.com
+    secretName: argocd-secret
+status:
+  loadBalancer:
+    ingress:
+    - {}
+```
+
+
+##### Ingress config using HaProxy ingress controller using SSL Passthrough
+
+I am going to try to set this up later, once the GRPC issue is resolved.
+
 ```yaml
 apiVersion: extensions/v1beta1
 kind: Ingress
@@ -47,9 +115,12 @@ status:
 
 ```
 
-
-
-
+##### Haproxy annotations for ssl passthrough
+```yaml
+    ingress.kubernetes.io/ingress.class: haproxy
+    ingress.kubernetes.io/ssl-passthrough: enabled
+    ingress.kubernetes.io/ssl-redirect: "ON"
+```
 
 
 
