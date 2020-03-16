@@ -1,4 +1,4 @@
-# Installation
+# Installation & Configuration.
 
 Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https://argoproj.github.io/argo-cd/getting_started)
 
