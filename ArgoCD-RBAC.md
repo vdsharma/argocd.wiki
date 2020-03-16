@@ -1,1 +1,1 @@
-ArgoCD SSO and RBAC
+# Role-Based Access Control (RBAC)
