@@ -85,7 +85,7 @@ with this in mind setting:
 
 ```bindPW: $ldappass```
 
-Should have worked, but it doesn't. At least for me, it does not. There might be another reason for this - special character '$' in the password. More on this below.  
+Should have worked, but it doesn't. There might be another reason for this - special character '$' in the password. More on this below.  
 
 So I had to add these as environment variables using:
 
@@ -95,10 +95,10 @@ I am picking the ldappass from secret key defined in argocd-secret. One reason f
 
 ```level=warning msg="config referenced '${ldappass}', but key does not exist in secret ```
 
-So I just added my secret key ```ldappass``` in argued-secret instead of some other secret. 
+So I just added my secret key ```ldappass``` in argocd-secret instead of some other secret. 
 
 **So in short, perform these two steps**
-* Add key ```ldappass``` to argued-secret
+* Add key ```ldappass``` to argocd-secret
 * Update ```argocd-dex-server``` deployment, and add environment variable referenced from a secret.
 
 ```yaml
