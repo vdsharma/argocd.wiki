@@ -104,12 +104,21 @@ So I just added my secret key ```ldappass``` in argocd-secret instead of some ot
 * Update ```argocd-dex-server``` deployment, and add environment variable referenced from a secret.
 
 ```yaml
-    env:
-    - name: ldappass
-      valueFrom:
-        secretKeyRef:
-          key: ldappass
-          name: argocd-secret
+   spec:
+      containers:
+      - command:
+        - /shared/argocd-util
+        - rundex
+        **env:**
+        **- name: ldappass**
+          **valueFrom:**
+            **secretKeyRef:**
+              **key: ldappass**
+              **name: argocd-secret**
+        image: quay.io/dexidp/dex:v2.14.0
+        imagePullPolicy: Always
+        name: dex
+
 ``` 
 
 ### DEX Password Parsing Issue
