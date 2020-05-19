@@ -116,6 +116,7 @@ So I just added my secret key ```ldappass``` in argocd-secret instead of some ot
             secretKeyRef:
               key: ldappass
               name: argocd-secret
+        #end
         image: quay.io/dexidp/dex:v2.14.0
         imagePullPolicy: Always
         name: dex
