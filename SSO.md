@@ -12,11 +12,19 @@ Details at [SSO Overview](https://argoproj.github.io/argo-cd/operator-manual/sso
 
 ## Using DEX with LDAP
 
+1. Edit argocd-cm configmap and
+* Add Dex config for ldap for key 'data:'
+* Add the ArgoCD url for key 'url'
+2. Add key `ldappass` to argocd-secret
+3. Update `argocd-dex-server` deployment, and add environment variable referenced from a secret.
+4. Restart 'argocd-dex-server' deployment.
+5. Login using LDAP option.
+
 ### Edit the argocd-cm configmap:
 
-```
+`
 kubectl edit configmap argocd-cm -n argocd
-```
+`
 
 Add a dex config under data. Check DEX documentation on adding [LDAP connector](https://github.com/dexidp/dex/blob/master/Documentation/connectors/ldap.md) 
 
