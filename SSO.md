@@ -102,6 +102,7 @@ So I just added my secret key ```ldappass``` in argocd-secret instead of some ot
   * `kubectl edit secret argocd-secret` 
   * Add ldappass=<BASE64_ENCODED_PASSWORD>
 * Update ```argocd-dex-server``` deployment, and add environment variable referenced from a secret.
+  * `kubectl edit deployment argocd-dex-server`
 
 ```yaml
    spec:
