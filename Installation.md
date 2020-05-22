@@ -33,7 +33,7 @@ spec:
 
 Restart deployment after change.
 
-`kubectl rollout restart deployment argocd-server -n argocd'
+`kubectl rollout restart deployment argocd-server -n argocd`
 
 
 Note: Can't login to the GRPC endpoint using the CLI yet - I Think GRPC is blocked for that host and needs to open up. Need further investigation on that. For the time being I am going to use port forwarding for CLI.
