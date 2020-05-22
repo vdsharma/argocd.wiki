@@ -13,6 +13,9 @@ Currently using a two ingress objects one for UI (HTTP) and another for CLI acce
 
 For this to work the API server should then be run with TLS disabled. Edit the argocd-server deployment to add the **--insecure** flag to the argocd-server command:
 
+`kubectl edit deployment argocd-server -n argocd`
+
+
 ```yaml
 spec:
   template:
