@@ -31,15 +31,16 @@ Add Dex config for ldap for key 'data:'
 
 ```yaml 
 apiVersion: v1
-url: https://<ARGOCD_SERVER_URL>
+data:
+  url: https://<ARGOCD_SERVER_URL>
 ```
 
 Add a dex config under data. Check DEX documentation on adding [LDAP connector](https://github.com/dexidp/dex/blob/master/Documentation/connectors/ldap.md) 
 
 ```yaml
 apiVersion: v1
-url: https://<ARGOCD_SERVER_URL>
 data:
+  url: https://<ARGOCD_SERVER_URL>
   dex.config: |
     connectors:
       - type: ldap
