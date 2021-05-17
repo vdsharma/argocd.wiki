@@ -2,6 +2,9 @@
 
 Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https://argoproj.github.io/argo-cd/getting_started)
 
+TLDR;
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
 ## Notes 
 
 These are some of the additional comments.
