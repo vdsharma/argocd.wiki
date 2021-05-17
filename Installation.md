@@ -41,7 +41,7 @@ Restart deployment after change.
 
 Note: Can't login to the GRPC endpoint using the CLI yet - I Think GRPC is blocked for that host and needs to open up. Need further investigation on that. For the time being I am going to use port forwarding for CLI.
 
-#####Create Secret
+##### Create Secret
 https://github.com/vdsharma/argocd/wiki/SSO#important-notes-about-environment-variables-and-secrets
 
 ##### HTTP ingress
