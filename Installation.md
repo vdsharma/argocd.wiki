@@ -5,7 +5,10 @@ Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https
 TLDR;
 1. kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 2. kubectl port-forward svc/argocd-server -n argocd 8080:443
-3. 
+3. argocd login localhost:8080
+* Username: admin
+* Password: <from argocd-initial-admin-secret>
+
 
 ## Notes 
 
