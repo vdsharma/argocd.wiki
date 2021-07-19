@@ -15,9 +15,12 @@ TLDR;
   * Update paths, repos, certs.
 7. Double check your work.
 8. `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
-9. Generate yaml file for the argo updates :` kustomize build -o generated.yaml`
-10. Apply yaml to the cluster. `kubectl apply -n argocd -f generated.yaml`
-11. Restart argocd-server deployment. `kubectl rollout restart deployment argocd-server -n argocd`
+9. Update argocd-dex-server deployment, and add environment variable referenced from a secret.
+
+10. Generate yaml file for the argo updates :` kustomize build -o generated.yaml`
+
+11. Apply yaml to the cluster. `kubectl apply -n argocd -f generated.yaml`
+12. Restart argocd-server deployment. `kubectl rollout restart deployment argocd-server -n argocd`
 
 
 
