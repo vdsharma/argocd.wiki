@@ -15,7 +15,15 @@ TLDR;
   * Update paths, repos, certs.
 7. Double check your work.
 8. `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
-9. Update argocd-dex-server deployment, and add environment variable referenced from a secret.
+9. Update argocd-dex-server deployment, and add environment variable referenced from a secret. (see sso last section)
+`        #add environment variable ldappass.`
+        `env:`
+        `- name: ldappass`
+          `valueFrom:`
+            `secretKeyRef:`
+              `key: ldappass`
+              `name: argocd-secret`
+        `#end`
 
 10. Generate yaml file for the argo updates :` kustomize build -o generated.yaml`
 
