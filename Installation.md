@@ -3,7 +3,9 @@
 Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https://argoproj.github.io/argo-cd/getting_started)
 
 TLDR;
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+1. kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+2. kubectl port-forward svc/argocd-server -n argocd 8080:443
+3. 
 
 ## Notes 
 
