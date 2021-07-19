@@ -9,7 +9,7 @@ TLDR;
    * `Username: admin`
    * `Password: <from argocd-initial-admin-secret>`
 4. `argocd account update-password`
-5. `kubectl edit deployment argocd-server -n argocd add --insecure` ( see section below)
+5. `kubectl edit deployment argocd-server -n argocd add --insecure` ( see Access The Argo CD API Server section below)
 5. Login again. `argocd login localhost:8080`
 6. Update argocd git ops dir
   * Update argocd-secret
