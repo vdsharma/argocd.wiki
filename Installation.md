@@ -14,6 +14,7 @@ TLDR;
   * Update argocd-secret
   * Update paths, repos, certs.
 7. Double check your work.
+8. `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
 
 
 ## Notes 
