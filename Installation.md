@@ -10,7 +10,10 @@ TLDR;
    * `Password: <from argocd-initial-admin-secret>`
 4. `argocd account update-password`
 5. Login again. `argocd login localhost:8080`
-6. 
+6. Update argocd git ops dir
+* Update argocd-secret
+* Update paths, repos, certs.
+7. Double check your work.
 
 
 ## Notes 
