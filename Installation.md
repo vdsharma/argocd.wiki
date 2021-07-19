@@ -3,20 +3,20 @@
 Start with instructions on ArgoCD installation at [ArgoCD Getting Started](https://argoproj.github.io/argo-cd/getting_started)
 
 TLDR;
-1. `kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml`
-2. `kubectl port-forward svc/argocd-server -n argocd 8080:443`
-3. `argocd login localhost:8080`
+* `kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml`
+* `kubectl port-forward svc/argocd-server -n argocd 8080:443`
+* `argocd login localhost:8080`
    * `Username: admin`
    * `Password: <from argocd-initial-admin-secret>`
-4. `argocd account update-password`
-5. `kubectl edit deployment argocd-server -n argocd add --insecure` ( see Access The Argo CD API Server section below)
-5. Login again. `argocd login localhost:8080`
-6. Update argocd git ops dir
+* `argocd account update-password`
+* Login again. `argocd login localhost:8080`
+* `kubectl edit deployment argocd-server -n argocd add --insecure` ( see Access The Argo CD API Server section below)
+* Update argocd git ops dir
   * Update argocd-secret
   * Update paths, repos, certs.
-7. Double check your work.
-8. `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
-9. Update argocd-dex-server deployment, and add environment variable referenced from a secret. (see sso last section)
+* Double check your work.
+* `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
+* Update argocd-dex-server deployment, and add environment variable referenced from a secret. (see sso last section)
 `        #add environment variable ldappass.`
         `env:`
         `- name: ldappass`
@@ -26,10 +26,10 @@ TLDR;
               `name: argocd-secret`
         `#end`
 
-10. Generate yaml file for the argo updates :` kustomize build -o generated.yaml`
-
-11. Apply yaml to the cluster. `kubectl apply -n argocd -f generated.yaml`
-12. Restart argocd-server deployment. `kubectl rollout restart deployment argocd-server -n argocd`
+* Generate yaml file for the argo updates :` kustomize build -o generated.yaml`
+* Apply yaml to the cluster. `kubectl apply -n argocd -f generated.yaml`
+* Restart argocd-server deployment. `kubectl rollout restart deployment argocd-server -n argocd`
+* Login to argocd and create application argocd.
 
 
 
