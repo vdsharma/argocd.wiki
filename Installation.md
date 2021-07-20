@@ -11,6 +11,9 @@ TLDR;
 * `argocd account update-password`
 * Login again. `argocd login localhost:8080`
 * `kubectl edit deployment argocd-server -n argocd add --insecure` ( see Access The Argo CD API Server section below)
+  * Restart argocd-server deployment. `kubectl rollout restart deployment argocd-server -n argocd`
+  * After this point we will have to port forward using port 80  as `kubectl port-forward svc/argocd-server -n argocd 8080:80`
+  * login to http://localhost:8080 with the changed password
 * Update argocd git ops dir
   * Update argocd-secret
   * Update paths, repos, certs.
