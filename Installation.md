@@ -15,7 +15,7 @@ TLDR;
   * After this point we will have to port forward using port 80  as `kubectl port-forward svc/argocd-server -n argocd 8080:80`
   * login to http://localhost:8080 with the changed password
 * Update argocd git ops dir
-  * Update argocd-secret
+  * Update git argocd-secret file for the cluster with the data from the installation - argocd-secret secret. 
   * Update paths, repos, certs.
 * Double check your work.
 * `kubectl edit secret argocd-secret` add ldappass: <ldap pass base64 encoded>
